@@ -1,0 +1,76 @@
+@model Mission06_Jeon.Models.Movie
+
+<!-- Form for entering a new movie into the collection -->
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<div class="container" style="max-width: 720px;">
+    <h2 class="mb-4">Add a Movie</h2>
+
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    <form method="post" class="card p-4 shadow-sm">
+
+        <div class="mb-3">
+            <label class="form-label">Category</label>
+            <input asp-for="Category" class="form-control" />
+            <span asp-validation-for="Category" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Year</label>
+            <input asp-for="Year" class="form-control" />
+            <span asp-validation-for="Year" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Director</label>
+            <input asp-for="Director" class="form-control" />
+            <span asp-validation-for="Director" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Rating</label>
+            <select asp-for="Rating" class="form-select">
+                <option value="">Select</option>
+                <option>G</option>
+                <option>PG</option>
+                <option>PG-13</option>
+                <option>R</option>
+            </select>
+            <span asp-validation-for="Rating" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Edited</label>
+            <select asp-for="Edited" class="form-select">
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Lent To</label>
+            <input asp-for="LentTo" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Notes (max 25 chars)</label>
+            <input asp-for="Notes" maxlength="25" class="form-control" />
+            <span asp-validation-for="Notes" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Submit
+        </button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
