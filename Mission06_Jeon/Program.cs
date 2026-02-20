@@ -9,9 +9,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container
 builder.Services.AddControllersWithViews();
 
-// Register EF Core + SQLite DbContext
+// SQLite DbContext
 builder.Services.AddDbContext<MovieContext>(options =>
-    options.UseSqlite("Data Source=movies.sqlite"));
+    options.UseSqlite(builder.Configuration.GetConnectionString("MovieConnection")));
 
 var app = builder.Build();
 

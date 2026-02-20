@@ -1,34 +1,32 @@
 using System.ComponentModel.DataAnnotations;
 namespace Mission06_Jeon.Models;
 
-// Represents a movie in Joel Hilton's collection.
-// This model defines the structure of the Movies table in the SQLite database.
-// Data annotations enforce validation rules for the Add Movie form.
-
 public class Movie
 {
     [Key]
     public int MovieId { get; set; }
 
-    [Required]
-    public string Category { get; set; }
+    public int? CategoryId { get; set; }  // FK to Categories table
 
     [Required]
-    public string Title { get; set; }
+    public string Title { get; set; } = string.Empty;
 
     [Required]
+    [Range(1888, int.MaxValue, ErrorMessage = "Year must be 1888 or later.")]
     public int Year { get; set; }
 
-    [Required]
-    public string Director { get; set; }
+    public string? Director { get; set; }
+
+    public string? Rating { get; set; }
 
     [Required]
-    public string Rating { get; set; }
-
-    public bool Edited { get; set; }   // yes/no
+    public bool Edited { get; set; }
 
     public string? LentTo { get; set; }
 
-    [MaxLength(25)]
-    public string? Notes { get; set; }  // max 25 chars
+    [Required]
+    public bool CopiedToPlex { get; set; }
+
+    [StringLength(25, ErrorMessage = "Notes cannot exceed 25 characters.")]
+    public string? Notes { get; set; }
 }

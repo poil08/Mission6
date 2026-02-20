@@ -1,0 +1,83 @@
+@model Mission06_Jeon.Models.Movie
+
+<!-- Form for editing movies in the collection -->
+<div class="container" style="max-width: 720px;">
+    <h2 class="mb-4">Edit Movie</h2>
+
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    <form method="post" class="card p-4 shadow-sm">
+
+        <!-- Important: keep MovieId so EF updates the correct row -->
+        <input type="hidden" asp-for="MovieId" />
+
+        <div class="mb-3">
+            <label class="form-label">Category ID</label>
+            <input asp-for="CategoryId" class="form-control" />
+            <span asp-validation-for="CategoryId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Year</label>
+            <input asp-for="Year" min="1888" class="form-control" />
+            <span asp-validation-for="Year" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Director</label>
+            <input asp-for="Director" class="form-control" />
+            <span asp-validation-for="Director" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Rating</label>
+            <input asp-for="Rating" class="form-control" />
+            <span asp-validation-for="Rating" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Edited</label>
+            <select asp-for="Edited" class="form-select">
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+            </select>
+            <span asp-validation-for="Edited" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Copied To Plex</label>
+            <select asp-for="CopiedToPlex" class="form-select">
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+            </select>
+            <span asp-validation-for="CopiedToPlex" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Lent To</label>
+            <input asp-for="LentTo" class="form-control" />
+            <span asp-validation-for="LentTo" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Notes (max 25 chars)</label>
+            <input asp-for="Notes" maxlength="25" class="form-control" />
+            <span asp-validation-for="Notes" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-dark">Save Changes</button>
+            <a asp-action="MovieList" class="btn btn-outline-dark">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

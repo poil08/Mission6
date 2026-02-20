@@ -1,0 +1,30 @@
+@model Mission06_Jeon.Models.Movie
+
+<!-- Form for deleting a movie from the collection -->
+<div class="container" style="max-width: 720px;">
+    <h2 class="mb-3">Delete Movie</h2>
+
+    <div class="alert alert-warning">
+        <strong>Are you sure</strong> you want to delete this movie? This action cannot be undone.
+    </div>
+
+    <div class="card p-4 shadow-sm mb-3">
+        <p class="mb-1"><strong>Title:</strong> @Model.Title</p>
+        <p class="mb-1"><strong>Year:</strong> @Model.Year</p>
+        <p class="mb-1"><strong>Director:</strong> @Model.Director</p>
+        <p class="mb-1"><strong>Rating:</strong> @Model.Rating</p>
+        <p class="mb-1"><strong>Edited:</strong> @(Model.Edited ? "Yes" : "No")</p>
+        <p class="mb-1"><strong>Copied To Plex:</strong> @(Model.CopiedToPlex ? "Yes" : "No")</p>
+        <p class="mb-1"><strong>Lent To:</strong> @Model.LentTo</p>
+        <p class="mb-0"><strong>Notes:</strong> @Model.Notes</p>
+    </div>
+
+    <form asp-action="Delete" method="post" class="d-flex gap-2">
+        <!-- Must send MovieId back to controller -->
+        <input type="hidden" name="MovieId" value="@Model.MovieId" />
+
+        <button type="submit" class="btn btn-dark">Yes, Delete</button>
+
+        <a asp-action="MovieList" class="btn btn-outline-dark">Cancel</a>
+    </form>
+</div>

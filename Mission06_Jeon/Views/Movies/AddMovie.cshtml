@@ -12,8 +12,14 @@
 
         <div class="mb-3">
             <label class="form-label">Category</label>
-            <input asp-for="Category" class="form-control" />
-            <span asp-validation-for="Category" class="text-danger"></span>
+
+            <select asp-for="CategoryId"
+                    asp-items="@(new SelectList(ViewBag.Categories, "CategoryId", "CategoryName"))"
+                    class="form-select">
+                <option value="">Select a category</option>
+            </select>
+
+            <span asp-validation-for="CategoryId" class="text-danger"></span>
         </div>
 
         <div class="mb-3">
@@ -24,7 +30,7 @@
 
         <div class="mb-3">
             <label class="form-label">Year</label>
-            <input asp-for="Year" class="form-control" />
+            <input asp-for="Year" min="1888" class="form-control" />
             <span asp-validation-for="Year" class="text-danger"></span>
         </div>
 
@@ -52,6 +58,15 @@
                 <option value="true">Yes</option>
                 <option value="false">No</option>
             </select>
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Copied To Plex</label>
+            <select asp-for="CopiedToPlex" class="form-select">
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+            </select>
+            <span asp-validation-for="CopiedToPlex" class="text-danger"></span>
         </div>
 
         <div class="mb-3">

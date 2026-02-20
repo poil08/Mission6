@@ -11,13 +11,13 @@
             <tr>
                 <th>#</th>
                 <th>Title</th>
-                <th>Category</th>
                 <th>Year</th>
                 <th>Director</th>
                 <th>Rating</th>
                 <th>Edited</th>
                 <th>Lent To</th>
                 <th>Notes</th>
+                <th>Actions</th>
             </tr>
             </thead>
 
@@ -30,13 +30,25 @@
                 <tr>
                     <td>@i</td>
                     <td class="fw-semibold">@m.Title</td>
-                    <td>@m.Category</td>
                     <td>@m.Year</td>
                     <td>@m.Director</td>
                     <td>@m.Rating</td>
                     <td>@(m.Edited ? "Yes" : "No")</td>
                     <td>@m.LentTo</td>
                     <td>@m.Notes</td>
+                    <td>
+                        <a asp-action="Edit"
+                           asp-route-id="@m.MovieId"
+                           class="btn btn-sm btn-outline-dark d-block mb-2">
+                            Edit
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@m.MovieId"
+                           class="btn btn-sm btn-dark d-block">
+                            Delete
+                        </a>
+                    </td>
                 </tr>
                 i++;
             }

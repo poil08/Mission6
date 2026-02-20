@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Mission06_Jeon.Models;
 
 // Controller responsible for handling movie-related pages,
-// including adding new movies and displaying the movie collection.
+// including adding, editing, deleting movies and displaying the movie collection.
 
 namespace Mission06_Jeon.Controllers
 {
@@ -18,6 +18,10 @@ namespace Mission06_Jeon.Controllers
         [HttpGet]
         public IActionResult AddMovie()
         {
+            ViewBag.Categories = _context.Categories
+                .OrderBy(c => c.CategoryName)
+                .ToList();
+
             return View();
         }
 
@@ -42,6 +46,37 @@ namespace Mission06_Jeon.Controllers
                 .ToList();
 
             return View(movies);
+        }
+        
+        public IActionResult Edit(int id)
+        {
+            var movie = _context.Movies.Find(id);
+            return View(movie);
+        }
+        
+        [HttpPost]
+        public IActionResult Edit(Movie updatedMovie)
+        {
+            _context.Update(updatedMovie);
+            _context.SaveChanges();
+
+            return RedirectToAction("MovieList");
+        }
+        
+        public IActionResult Delete(int id)
+        {
+            var movie = _context.Movies.Find(id);
+            return View(movie);
+        }
+        
+        [HttpPost, ActionName("Delete")]
+        public IActionResult DeleteConfirmed(int MovieId)
+        {
+            var movie = _context.Movies.Find(MovieId);
+            _context.Movies.Remove(movie);
+            _context.SaveChanges();
+
+            return RedirectToAction("MovieList");
         }
     }
 }

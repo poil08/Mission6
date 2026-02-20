@@ -12,5 +12,6 @@ namespace Mission06_Jeon.Models
         }
 
         public DbSet<Movie> Movies { get; set; }
+        public DbSet<Category> Categories { get; set; }
     }
 }

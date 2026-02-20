@@ -212,3 +212,4 @@
 /Users/jooyoung/RiderProjects/Mission06_Jeon/Mission06_Jeon/obj/Debug/net10.0/Mission06_Jeon.csproj.AssemblyReference.cache
 /Users/jooyoung/RiderProjects/Mission06_Jeon/Mission06_Jeon/obj/Debug/net10.0/Mission0.F3742654.Up2Date
 /Users/jooyoung/RiderProjects/Mission06_Jeon/Mission06_Jeon/obj/Debug/net10.0/compressed/80j3hx3kni-{0}-hw7qzxxb2a-hw7qzxxb2a.gz
+/Users/jooyoung/RiderProjects/Mission06_Jeon/Mission06_Jeon/obj/Debug/net10.0/Mission06_Jeon.sourcelink.json
